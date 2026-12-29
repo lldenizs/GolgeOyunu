@@ -2,15 +2,8 @@
 {
     partial class GirisForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.lblKullaniciAdi = new System.Windows.Forms.Label();
@@ -38,9 +27,6 @@
             this.lblBaslik = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.picKarakter)).BeginInit();
             this.SuspendLayout();
-            // 
-            // lblKullaniciAdi
-            // 
             this.lblKullaniciAdi.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblKullaniciAdi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(48)))), ((int)(((byte)(94)))));
             this.lblKullaniciAdi.Location = new System.Drawing.Point(50, 118);
@@ -48,17 +34,11 @@
             this.lblKullaniciAdi.Size = new System.Drawing.Size(120, 20);
             this.lblKullaniciAdi.TabIndex = 1;
             this.lblKullaniciAdi.Text = "Kullanıcı Adı:";
-            // 
-            // txtKullaniciAdi
-            // 
             this.txtKullaniciAdi.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtKullaniciAdi.Location = new System.Drawing.Point(50, 140);
             this.txtKullaniciAdi.Name = "txtKullaniciAdi";
             this.txtKullaniciAdi.Size = new System.Drawing.Size(260, 27);
             this.txtKullaniciAdi.TabIndex = 2;
-            // 
-            // lblSifre
-            // 
             this.lblSifre.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblSifre.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(48)))), ((int)(((byte)(94)))));
             this.lblSifre.Location = new System.Drawing.Point(50, 176);
@@ -66,18 +46,12 @@
             this.lblSifre.Size = new System.Drawing.Size(120, 20);
             this.lblSifre.TabIndex = 3;
             this.lblSifre.Text = "Şifre:";
-            // 
-            // txtSifre
-            // 
             this.txtSifre.Font = new System.Drawing.Font("Segoe UI", 11F);
             this.txtSifre.Location = new System.Drawing.Point(50, 198);
             this.txtSifre.Name = "txtSifre";
             this.txtSifre.Size = new System.Drawing.Size(260, 27);
             this.txtSifre.TabIndex = 4;
             this.txtSifre.UseSystemPasswordChar = true;
-            // 
-            // btnGiris
-            // 
             this.btnGiris.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(84)))), ((int)(((byte)(204)))));
             this.btnGiris.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnGiris.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -89,9 +63,6 @@
             this.btnGiris.Text = "Giriş Yap";
             this.btnGiris.UseVisualStyleBackColor = false;
             this.btnGiris.Click += new System.EventHandler(this.btnGiris_Click);
-            // 
-            // btnKayit
-            // 
             this.btnKayit.BackColor = System.Drawing.Color.White;
             this.btnKayit.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnKayit.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
@@ -103,9 +74,6 @@
             this.btnKayit.Text = "Kayıt Ol";
             this.btnKayit.UseVisualStyleBackColor = false;
             this.btnKayit.Click += new System.EventHandler(this.btnKayit_Click);
-            // 
-            // picKarakter
-            // 
             this.picKarakter.BackColor = System.Drawing.Color.Transparent;
             this.picKarakter.Location = new System.Drawing.Point(62, 28);
             this.picKarakter.Name = "picKarakter";
@@ -113,9 +81,6 @@
             this.picKarakter.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picKarakter.TabIndex = 7;
             this.picKarakter.TabStop = false;
-            // 
-            // lblBaslik
-            // 
             this.lblBaslik.Font = new System.Drawing.Font("Segoe UI", 26F, System.Drawing.FontStyle.Bold);
             this.lblBaslik.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(48)))), ((int)(((byte)(94)))));
             this.lblBaslik.Location = new System.Drawing.Point(136, 34);
@@ -124,9 +89,6 @@
             this.lblBaslik.TabIndex = 8;
             this.lblBaslik.Text = "GÖLGE";
             this.lblBaslik.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // GirisForm
-            // 
             this.AcceptButton = this.btnGiris;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;

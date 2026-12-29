@@ -5,7 +5,6 @@ namespace GolgeOyunu
 {
     internal static class Program
     {
-        // Programın başlangıç noktası: ilk olarak GirisForm açılır
         [STAThread]
         static void Main()
         {

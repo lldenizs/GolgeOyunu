@@ -8,26 +8,20 @@ namespace GolgeOyunu
 {
     public partial class TekrarForm : Form
     {
-        // MenuForm bu değişkene form açılmadan önce değer atar
         public int kullaniciId;
 
-        // Dosyadan okunan bilgiler (üç listede de aynı sıra aynı anı gösterir)
         List<Point> oyuncuKonumlari = new List<Point>();
         List<Point> altinKonumlari = new List<Point>();
         List<int> seviyeler = new List<int>();
 
-        // Ekrandaki gölgeler
         List<PictureBox> golgeler = new List<PictureBox>();
         Image golgeResmi;
         Image solukGolgeResmi;
 
-        // Şu an gösterilen kaydın sırası
         int sira = 0;
 
-        // Seviye 2'nin başladığı kaydın sırası (seviye 1'de 0)
         int seviyeBaslangici = 0;
 
-        // Her Tick'te kaç kayıt ilerlenecek? (1 = normal, 2 = hızlı)
         int hizCarpani = 1;
 
         public TekrarForm()
@@ -35,7 +29,6 @@ namespace GolgeOyunu
             InitializeComponent();
         }
 
-        // Form açılınca dosyayı oku ve izletmeye başla
         private void TekrarForm_Load(object sender, EventArgs e)
         {
             picOyuncu.Image = GirisForm.ResimYukle("oyuncu.png");
@@ -57,7 +50,6 @@ namespace GolgeOyunu
             }
         }
 
-        // Tekrar dosyasını okuyup listelere doldurur, başarılıysa true döndürür
         private bool DosyayiOku()
         {
             try
@@ -66,7 +58,6 @@ namespace GolgeOyunu
 
                 foreach (string satir in satirlar)
                 {
-                    // Satır biçimi: x;y;seviye;altınX;altınY
                     string[] parcalar = satir.Split(';');
                     oyuncuKonumlari.Add(new Point(int.Parse(parcalar[0]), int.Parse(parcalar[1])));
                     seviyeler.Add(int.Parse(parcalar[2]));
@@ -82,7 +73,6 @@ namespace GolgeOyunu
             }
         }
 
-        // Seviye 2'de en çok 5 gölge var, hepsini başta gizli oluştur
         private void GolgeleriOlustur()
         {
             for (int i = 0; i < 5; i++)
@@ -98,7 +88,6 @@ namespace GolgeOyunu
             }
         }
 
-        // Tekrarı ilk kayıttan başlatır
         private void BastanBaslat()
         {
             sira = 0;
@@ -107,12 +96,10 @@ namespace GolgeOyunu
             tmrTekrar.Start();
         }
 
-        // Timer (50 ms): sıradaki kayda geç
         private void tmrTekrar_Tick(object sender, EventArgs e)
         {
             for (int i = 0; i < hizCarpani; i++)
             {
-                // Son kayda gelindiyse dur
                 if (sira >= oyuncuKonumlari.Count - 1)
                 {
                     tmrTekrar.Stop();
@@ -122,7 +109,6 @@ namespace GolgeOyunu
 
                 sira++;
 
-                // Seviye değiştiyse gölgeler bu kayıttan itibaren sayılır
                 if (seviyeler[sira] != seviyeler[sira - 1])
                 {
                     seviyeBaslangici = sira;
@@ -132,14 +118,12 @@ namespace GolgeOyunu
             }
         }
 
-        // Sıradaki kaydı ekrana yansıtır
         private void KaydiGoster()
         {
             picOyuncu.Location = oyuncuKonumlari[sira];
             picAltin.Location = altinKonumlari[sira];
             lblDurum.Text = "Seviye: " + seviyeler[sira] + "    Kayıt: " + (sira + 1) + " / " + oyuncuKonumlari.Count;
 
-            // Gölgeler dosyada yok, OyunForm'daki kuralla yeniden hesaplanır
             int golgeSayisi = 1;
             if (seviyeler[sira] == 2) golgeSayisi = 5;
 
@@ -153,7 +137,6 @@ namespace GolgeOyunu
                 {
                     golgeler[i].Location = oyuncuKonumlari[sira + 1 - gecikme];
 
-                    // İlk 1 saniye soluk, sonra koyu
                     if (kayitSayisi < gecikme + OyunForm.zararsizKayit)
                     {
                         golgeler[i].Image = solukGolgeResmi;
@@ -172,13 +155,11 @@ namespace GolgeOyunu
             }
         }
 
-        // Baştan İzle butonu
         private void btnBastan_Click(object sender, EventArgs e)
         {
             BastanBaslat();
         }
 
-        // Hız butonu: normal ve 2 kat hız arasında geçiş yapar
         private void btnHiz_Click(object sender, EventArgs e)
         {
             if (hizCarpani == 1)
@@ -193,7 +174,6 @@ namespace GolgeOyunu
             }
         }
 
-        // Form kapanırken Timer'ı durdur
         private void TekrarForm_FormClosing(object sender, FormClosingEventArgs e)
         {
             tmrTekrar.Stop();

@@ -2,15 +2,8 @@
 {
     partial class MenuForm
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -22,10 +15,6 @@
 
         #region Windows Form Designer generated code
 
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
@@ -52,9 +41,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.picAltin)).BeginInit();
             this.grpAyarlar.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // menuStrip1
-            // 
             this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.menuOyun,
             this.menuSkorlar,
@@ -64,46 +50,28 @@
             this.menuStrip1.Size = new System.Drawing.Size(520, 24);
             this.menuStrip1.TabIndex = 0;
             this.menuStrip1.Text = "menuStrip1";
-            // 
-            // menuOyun
-            // 
             this.menuOyun.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.menuYeniOyun,
             this.menuSonOyunuIzle});
             this.menuOyun.Name = "menuOyun";
             this.menuOyun.Size = new System.Drawing.Size(48, 20);
             this.menuOyun.Text = "Oyun";
-            // 
-            // menuYeniOyun
-            // 
             this.menuYeniOyun.Name = "menuYeniOyun";
             this.menuYeniOyun.Size = new System.Drawing.Size(180, 22);
             this.menuYeniOyun.Text = "Yeni Oyun";
             this.menuYeniOyun.Click += new System.EventHandler(this.menuYeniOyun_Click);
-            // 
-            // menuSonOyunuIzle
-            // 
             this.menuSonOyunuIzle.Name = "menuSonOyunuIzle";
             this.menuSonOyunuIzle.Size = new System.Drawing.Size(180, 22);
             this.menuSonOyunuIzle.Text = "Son Oyunu İzle";
             this.menuSonOyunuIzle.Click += new System.EventHandler(this.menuSonOyunuIzle_Click);
-            // 
-            // menuSkorlar
-            // 
             this.menuSkorlar.Name = "menuSkorlar";
             this.menuSkorlar.Size = new System.Drawing.Size(55, 20);
             this.menuSkorlar.Text = "Skorlar";
             this.menuSkorlar.Click += new System.EventHandler(this.menuSkorlar_Click);
-            // 
-            // menuCikis
-            // 
             this.menuCikis.Name = "menuCikis";
             this.menuCikis.Size = new System.Drawing.Size(44, 20);
             this.menuCikis.Text = "Çıkış";
             this.menuCikis.Click += new System.EventHandler(this.menuCikis_Click);
-            // 
-            // lblHosgeldin
-            // 
             this.lblHosgeldin.AutoSize = true;
             this.lblHosgeldin.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
             this.lblHosgeldin.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(48)))), ((int)(((byte)(94)))));
@@ -112,9 +80,6 @@
             this.lblHosgeldin.Size = new System.Drawing.Size(137, 32);
             this.lblHosgeldin.TabIndex = 1;
             this.lblHosgeldin.Text = "Hoş geldin";
-            // 
-            // picOyuncu
-            // 
             this.picOyuncu.BackColor = System.Drawing.Color.Transparent;
             this.picOyuncu.Location = new System.Drawing.Point(50, 110);
             this.picOyuncu.Name = "picOyuncu";
@@ -122,9 +87,6 @@
             this.picOyuncu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picOyuncu.TabIndex = 2;
             this.picOyuncu.TabStop = false;
-            // 
-            // lblOyuncuKural
-            // 
             this.lblOyuncuKural.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblOyuncuKural.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(48)))), ((int)(((byte)(94)))));
             this.lblOyuncuKural.Location = new System.Drawing.Point(115, 110);
@@ -133,9 +95,6 @@
             this.lblOyuncuKural.TabIndex = 3;
             this.lblOyuncuKural.Text = "Bu sensin. Ok tuşlarıyla kaç ve altınları topla.\nDuvarların içinden geçemezsin.";
             this.lblOyuncuKural.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // picGolge
-            // 
             this.picGolge.BackColor = System.Drawing.Color.Transparent;
             this.picGolge.Location = new System.Drawing.Point(50, 170);
             this.picGolge.Name = "picGolge";
@@ -143,9 +102,6 @@
             this.picGolge.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picGolge.TabIndex = 4;
             this.picGolge.TabStop = false;
-            // 
-            // lblGolgeKural
-            // 
             this.lblGolgeKural.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblGolgeKural.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(48)))), ((int)(((byte)(94)))));
             this.lblGolgeKural.Location = new System.Drawing.Point(115, 170);
@@ -155,9 +111,6 @@
             this.lblGolgeKural.Text = "Bu gölgen. 10 saniye önceki hareketlerini tekrar eder.\nDeğersen oyun biter. Soluk" +
     " görünürken zararsızdır.";
             this.lblGolgeKural.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // picAltin
-            // 
             this.picAltin.BackColor = System.Drawing.Color.Transparent;
             this.picAltin.Location = new System.Drawing.Point(56, 236);
             this.picAltin.Name = "picAltin";
@@ -165,9 +118,6 @@
             this.picAltin.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picAltin.TabIndex = 6;
             this.picAltin.TabStop = false;
-            // 
-            // lblAltinKural
-            // 
             this.lblAltinKural.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblAltinKural.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(48)))), ((int)(((byte)(94)))));
             this.lblAltinKural.Location = new System.Drawing.Point(115, 230);
@@ -176,9 +126,6 @@
             this.lblAltinKural.TabIndex = 7;
             this.lblAltinKural.Text = "Her altın +10 puan, hayatta kaldığın her saniye +1 puan.";
             this.lblAltinKural.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // lblIpucu
-            // 
             this.lblIpucu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblIpucu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(84)))), ((int)(((byte)(204)))));
             this.lblIpucu.Location = new System.Drawing.Point(0, 372);
@@ -187,9 +134,6 @@
             this.lblIpucu.TabIndex = 8;
             this.lblIpucu.Text = "Başlamak için Oyun > Yeni Oyun   (Boşluk: durdur / devam)";
             this.lblIpucu.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // grpAyarlar
-            // 
             this.grpAyarlar.Controls.Add(this.lblHiz);
             this.grpAyarlar.Controls.Add(this.cmbHiz);
             this.grpAyarlar.Controls.Add(this.chkAlanlar);
@@ -201,18 +145,12 @@
             this.grpAyarlar.TabIndex = 9;
             this.grpAyarlar.TabStop = false;
             this.grpAyarlar.Text = "Oyun ayarları";
-            // 
-            // lblHiz
-            // 
             this.lblHiz.AutoSize = true;
             this.lblHiz.Location = new System.Drawing.Point(14, 32);
             this.lblHiz.Name = "lblHiz";
             this.lblHiz.Size = new System.Drawing.Size(30, 19);
             this.lblHiz.TabIndex = 0;
             this.lblHiz.Text = "Hız:";
-            // 
-            // cmbHiz
-            // 
             this.cmbHiz.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbHiz.FormattingEnabled = true;
             this.cmbHiz.Items.AddRange(new object[] {
@@ -223,9 +161,6 @@
             this.cmbHiz.Name = "cmbHiz";
             this.cmbHiz.Size = new System.Drawing.Size(110, 25);
             this.cmbHiz.TabIndex = 1;
-            // 
-            // chkAlanlar
-            // 
             this.chkAlanlar.AutoSize = true;
             this.chkAlanlar.Location = new System.Drawing.Point(190, 30);
             this.chkAlanlar.Name = "chkAlanlar";
@@ -233,9 +168,6 @@
             this.chkAlanlar.TabIndex = 2;
             this.chkAlanlar.Text = "Çarpışma alanlarını göster";
             this.chkAlanlar.UseVisualStyleBackColor = true;
-            // 
-            // MenuForm
-            // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(238)))), ((int)(((byte)(247)))));

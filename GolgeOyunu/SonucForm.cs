@@ -8,8 +8,6 @@ namespace GolgeOyunu
 {
     public partial class SonucForm : Form
     {
-        // Bu değişkenlere form açılmadan önce değer atanır
-        // (menüden açılınca sadece kullaniciId gelir, seviye 0 kalır)
         public int kullaniciId;
         public int puan;
         public int seviye;
@@ -20,10 +18,8 @@ namespace GolgeOyunu
             InitializeComponent();
         }
 
-        // Form açılırken sonucu, tabloyu ve grafiği hazırla
         private void SonucForm_Load(object sender, EventArgs e)
         {
-            // seviye 0 ise oyun oynanmadı, "Skorlar" menüsünden gelindi
             if (seviye == 0)
             {
                 lblSonuc.Text = "Son 10 skorun";
@@ -36,10 +32,8 @@ namespace GolgeOyunu
             SkorlariGetir();
         }
 
-        // Son 10 skoru veritabanından çekip tabloya ve grafiğe ekler
         private void SkorlariGetir()
         {
-            // Grafik için puanları burada topla (en yeni oyun en başta)
             List<int> puanlar = new List<int>();
 
             try
@@ -48,7 +42,6 @@ namespace GolgeOyunu
                 {
                     con.Open();
 
-                    // id büyükten küçüğe: en son oynanan oyun en üstte gelir
                     SQLiteCommand komut = new SQLiteCommand(con);
                     komut.CommandText = "SELECT puan, seviye, sure, tarih FROM skorlar " +
                                         "WHERE kullanici_id = @kullaniciId ORDER BY id DESC LIMIT 10";
@@ -56,7 +49,6 @@ namespace GolgeOyunu
 
                     dgvSkorlar.Rows.Clear();
 
-                    // Her kayıt için tabloya bir satır ekle
                     SQLiteDataReader okuyucu = komut.ExecuteReader();
                     while (okuyucu.Read())
                     {
@@ -74,13 +66,11 @@ namespace GolgeOyunu
             GrafigiCiz(puanlar);
         }
 
-        // Puanları çizgi grafiğe ekler
         private void GrafigiCiz(List<int> puanlar)
         {
             chart1.Series[0].ChartType = SeriesChartType.Line;
             chart1.Series[0].Points.Clear();
 
-            // Grafik eskiden yeniye gitsin diye listeyi sondan başa doğru oku
             int oyunNo = 1;
             for (int i = puanlar.Count - 1; i >= 0; i--)
             {

@@ -8,13 +8,10 @@ namespace GolgeOyunu
 {
     public partial class GirisForm : Form
     {
-        // Veritabanı dosyasının adı (exe ile aynı klasörde oluşur)
         public static string dbName = "oyun.db";
 
-        // Diğer formlar bağlantıya GirisForm.getConnection() ile ulaşır
         public static Func<SQLiteConnection> getConnection = () => new SQLiteConnection($"Data Source = {dbName}");
 
-        // "resimler" klasöründeki resmi yükler, diğer formlar da kullanır
         public static Image ResimYukle(string dosyaAdi)
         {
             try
@@ -33,19 +30,16 @@ namespace GolgeOyunu
             InitializeComponent();
         }
 
-        // Form açılırken veritabanını hazırla
         private void GirisForm_Load(object sender, EventArgs e)
         {
             VeritabaniOlustur();
             picKarakter.Image = ResimYukle("oyuncu.png");
         }
 
-        // Veritabanı dosyasını ve tabloları oluşturur
         private void VeritabaniOlustur()
         {
             try
             {
-                // Dosya yoksa boş bir veritabanı dosyası oluştur
                 if (!File.Exists(dbName))
                 {
                     SQLiteConnection.CreateFile(dbName);
@@ -56,14 +50,12 @@ namespace GolgeOyunu
                     con.Open();
                     SQLiteCommand komut = new SQLiteCommand(con);
 
-                    // Kullanıcılar tablosu
                     komut.CommandText = "CREATE TABLE IF NOT EXISTS kullanicilar (" +
                                         "id INTEGER PRIMARY KEY, " +
                                         "kullanici_adi TEXT NOT NULL UNIQUE, " +
                                         "sifre TEXT NOT NULL)";
                     komut.ExecuteNonQuery();
 
-                    // Skorlar tablosu
                     komut.CommandText = "CREATE TABLE IF NOT EXISTS skorlar (" +
                                         "id INTEGER PRIMARY KEY, " +
                                         "kullanici_id INTEGER NOT NULL, " +
@@ -80,7 +72,6 @@ namespace GolgeOyunu
             }
         }
 
-        // Kutular boşsa uyarı verir ve false döndürür
         private bool AlanlarDoluMu()
         {
             if (txtKullaniciAdi.Text.Trim() == "" || txtSifre.Text == "")
@@ -92,10 +83,8 @@ namespace GolgeOyunu
             return true;
         }
 
-        // Kayıt Ol butonu
         private void btnKayit_Click(object sender, EventArgs e)
         {
-            // Alanlar boşsa devam etme
             if (!AlanlarDoluMu())
             {
                 return;
@@ -107,7 +96,6 @@ namespace GolgeOyunu
                 {
                     con.Open();
 
-                    // Önce bu kullanıcı adı daha önce alınmış mı diye bak
                     SQLiteCommand kontrolKomutu = new SQLiteCommand(con);
                     kontrolKomutu.CommandText = "SELECT id FROM kullanicilar WHERE kullanici_adi = @adi";
                     kontrolKomutu.Parameters.AddWithValue("@adi", txtKullaniciAdi.Text.Trim());
@@ -122,7 +110,6 @@ namespace GolgeOyunu
                         return;
                     }
 
-                    // Yeni kullanıcıyı tabloya ekle
                     SQLiteCommand ekleKomutu = new SQLiteCommand(con);
                     ekleKomutu.CommandText = "INSERT INTO kullanicilar (kullanici_adi, sifre) VALUES (@adi, @sifre)";
                     ekleKomutu.Parameters.AddWithValue("@adi", txtKullaniciAdi.Text.Trim());
@@ -138,16 +125,13 @@ namespace GolgeOyunu
             }
         }
 
-        // Giriş Yap butonu
         private void btnGiris_Click(object sender, EventArgs e)
         {
-            // Alanlar boşsa devam etme
             if (!AlanlarDoluMu())
             {
                 return;
             }
 
-            // Giriş yapan kullanıcının bilgileri (0 = kullanıcı bulunamadı)
             int kullaniciId = 0;
             string kullaniciAdi = "";
 
@@ -157,13 +141,11 @@ namespace GolgeOyunu
                 {
                     con.Open();
 
-                    // Kullanıcı adı ve şifresi eşleşen kaydı ara
                     SQLiteCommand komut = new SQLiteCommand(con);
                     komut.CommandText = "SELECT id, kullanici_adi FROM kullanicilar WHERE kullanici_adi = @adi AND sifre = @sifre";
                     komut.Parameters.AddWithValue("@adi", txtKullaniciAdi.Text.Trim());
                     komut.Parameters.AddWithValue("@sifre", txtSifre.Text);
 
-                    // Kayıt bulunduysa bilgilerini değişkenlere al
                     SQLiteDataReader okuyucu = komut.ExecuteReader();
                     if (okuyucu.Read())
                     {
@@ -179,19 +161,15 @@ namespace GolgeOyunu
                 return;
             }
 
-            // Sonuca göre mesaj göster
             if (kullaniciId > 0)
             {
-                // MenuForm'u oluştur ve kullanıcı bilgilerini aktar
                 MenuForm menuForm = new MenuForm();
                 menuForm.kullaniciId = kullaniciId;
                 menuForm.kullaniciAdi = kullaniciAdi;
 
-                // Giriş formunu gizle, menüyü aç (menü kapanana kadar burada bekler)
                 this.Hide();
                 menuForm.ShowDialog();
 
-                // Menü kapanınca programı da kapat
                 this.Close();
             }
             else
