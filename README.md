@@ -7,6 +7,9 @@ C# Windows Forms ile yazılmış bir kaçış oyunu. Oyuncunun düşmanı, kendi
 - Kullanıcı kaydı ve girişi (SQLite)
 - İki seviye: 30 saniyede 1 gölge, 60 saniyede 5 gölge
 - Puan sistemi: her altın +10, her saniye +1
+- Duvarlar ve çarpışma tespiti: karakterlerde daire, duvarlarda dikdörtgen yöntemi
+- Hız seçimi ve çarpışma alanlarını gösterme ayarı
+- Pencere büyütülünce oyun alanı orantılı büyür
 - Oyunu durdurma ve devam ettirme (buton veya Boşluk tuşu)
 - Son 10 skor için tablo ve çizgi grafik
 - Son oyunu dosyadan okuyup tekrar izleme
