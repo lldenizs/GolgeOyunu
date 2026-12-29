@@ -9,7 +9,7 @@ namespace GolgeOyunu
 {
     public partial class OyunForm : Form
     {
-        // MenuForm bu değişkenlere form açılmadan önce değer atar
+        // menu acılmadan deger atanır
         public int kullaniciId;
         public string kullaniciAdi;
 
@@ -18,8 +18,18 @@ namespace GolgeOyunu
         int seviye = 1;
         int sure = 0;
 
-        // Oyuncunun her Tick'te kaç piksel gideceği
-        int hiz = 12;
+        // Oyuncunun her Tick'te kaç piksel gideceği (menüdeki ComboBox'tan gelir)
+        public int hiz = 12;
+
+        // Çarpışma daireleri ekranda çizilsin mi? (menüdeki CheckBox'tan gelir)
+        public bool alanlariGoster = false;
+
+        // Oyun alanı kaç kat büyütüldü? (normal pencerede 1)
+        float oran = 1;
+
+        // Oyun alanının ve içindeki kontrollerin normal penceredeki boyutları
+        Size normalAlan;
+        Dictionary<Control, Rectangle> normalBoyutlar = new Dictionary<Control, Rectangle>();
 
         // Oyun alanının üst sınırı (değeri Load'da üst çubuğa göre verilir)
         int ustSinir = 0;
@@ -48,8 +58,11 @@ namespace GolgeOyunu
         // Yeni çıkan gölge ilk 16 kayıt (yaklaşık 1 saniye) soluk ve zararsızdır
         public const int zararsizKayit = 16;
 
-        // Resimlerin boş köşeleri değmiş sayılmasın diye kenarlardan kırpılan piksel
-        int kenarPayi = 6;
+        // Resimlerin kenarı boş olduğu için çarpışma dairesi bu kadar piksel küçültülür
+        int kenarPayi = 3;
+
+        // Oyun alanındaki duvarlar
+        PictureBox[] duvarlar;
 
         // Oyun kurallara göre bitti mi? (X ile kapatmadan ayırmak için)
         bool oyunBitti = false;
@@ -82,8 +95,18 @@ namespace GolgeOyunu
         // Form açılınca oyunu başlat
         private void OyunForm_Load(object sender, EventArgs e)
         {
-            // Oyun alanı, üstteki çubuğun hemen altından başlar
-            ustSinir = lblUstBar.Bottom;
+            // Büyütünce hesap yapabilmek için normal boyutları sakla
+            normalAlan = pnlAlan.Size;
+            foreach (Control kontrol in pnlAlan.Controls)
+            {
+                normalBoyutlar.Add(kontrol, kontrol.Bounds);
+            }
+
+            // Oyun alanı, süre çubuğunun hemen altından başlar
+            ustSinir = pbSure.Bottom;
+
+            // Tasarım ekranındaki duvarları tek dizide topla
+            duvarlar = new PictureBox[] { picDuvarSol, picDuvarSag, picDuvarUst, picDuvarAlt };
 
             // Karakter resimlerini yükle
             picOyuncu.Image = GirisForm.ResimYukle("oyuncu.png");
@@ -101,6 +124,87 @@ namespace GolgeOyunu
             tmrSure.Start();
         }
 
+        // Sağ üstteki büyütme ikonuna basılınca veya pencere eski haline dönünce çalışır
+        private void OyunForm_Resize(object sender, EventArgs e)
+        {
+            // Form henüz açılmadıysa veya simge durumuna küçüldüyse bir şey yapma
+            if (normalBoyutlar.Count == 0 || this.WindowState == FormWindowState.Minimized) return;
+
+            // En ve boydan hangisi önce doluyorsa o kadar büyüt, şekil bozulmasın
+            float eskiOran = oran;
+            oran = Math.Min(this.ClientSize.Width / (float)normalAlan.Width,
+                            this.ClientSize.Height / (float)normalAlan.Height);
+            float kat = oran / eskiOran;
+
+            // Hareket eden nesnelerin yeni yerlerini hesapla
+            Point oyuncuYeri = KonumuBuyut(picOyuncu.Location, kat);
+            Point altinYeri = KonumuBuyut(picAltin.Location, kat);
+
+            // Bütün kontrolleri ve yazılarını yeni orana göre ayarla
+            foreach (Control kontrol in normalBoyutlar.Keys)
+            {
+                Rectangle normal = normalBoyutlar[kontrol];
+                kontrol.Bounds = new Rectangle(Buyut(normal.Left), Buyut(normal.Top),
+                                               Buyut(normal.Width), Buyut(normal.Height));
+                kontrol.Font = new Font(kontrol.Font.FontFamily, kontrol.Font.Size * kat, kontrol.Font.Style);
+            }
+
+            picOyuncu.Location = oyuncuYeri;
+            picAltin.Location = altinYeri;
+
+            foreach (PictureBox golge in golgeler)
+            {
+                golge.Size = picOyuncu.Size;
+                golge.Location = KonumuBuyut(golge.Location, kat);
+            }
+
+            // Kaydedilmiş eski konumlar da büyümeli, yoksa gölge yanlış yerden gelir
+            for (int i = 0; i < hareketler.Count; i++)
+            {
+                hareketler[i] = KonumuBuyut(hareketler[i], kat);
+            }
+
+            // Oyun alanını pencerenin ortasına koy
+            pnlAlan.Size = new Size(Buyut(normalAlan.Width), Buyut(normalAlan.Height));
+            pnlAlan.Left = (this.ClientSize.Width - pnlAlan.Width) / 2;
+            pnlAlan.Top = (this.ClientSize.Height - pnlAlan.Height) / 2;
+            ustSinir = pbSure.Bottom;
+
+            DuvardanCikar();
+        }
+
+        // Normal penceredeki bir sayıyı (hız, genişlik gibi) şu anki orana göre büyütür
+        private int Buyut(int deger)
+        {
+            return (int)Math.Round(deger * oran);
+        }
+
+        // Bir konumu verilen kat kadar büyütür veya küçültür
+        private Point KonumuBuyut(Point konum, float kat)
+        {
+            return new Point((int)Math.Round(konum.X * kat), (int)Math.Round(konum.Y * kat));
+        }
+
+        // Büyütürken yuvarlama yüzünden oyuncu duvara 1-2 piksel girdiyse dışarı iter
+        private void DuvardanCikar()
+        {
+            foreach (PictureBox duvar in duvarlar)
+            {
+                Rectangle kesisim = Rectangle.Intersect(picOyuncu.Bounds, duvar.Bounds);
+                if (kesisim.IsEmpty) continue;
+
+                if (kesisim.Width < kesisim.Height)
+                {
+                    if (picOyuncu.Left < duvar.Left) picOyuncu.Left -= kesisim.Width;
+                    else picOyuncu.Left += kesisim.Width;
+                }
+                else
+                {
+                    if (picOyuncu.Top < duvar.Top) picOyuncu.Top -= kesisim.Height;
+                    else picOyuncu.Top += kesisim.Height;
+                }
+            }
+        }
         // Puan, seviye ve süre yazılarını günceller
         private void BilgileriYaz()
         {
@@ -111,6 +215,10 @@ namespace GolgeOyunu
             int hedefSure = seviye1Suresi;
             if (seviye == 2) hedefSure = seviye2Suresi;
             lblSure.Text = "Süre: " + seviyeSuresi + " / " + hedefSure;
+
+            // Süre çubuğu seviyenin ne kadarının bittiğini gösterir
+            pbSure.Maximum = hedefSure;
+            pbSure.Value = Math.Min(seviyeSuresi, hedefSure);
         }
 
         // Ok tuşuna basılınca ilgili değişkeni true yap
@@ -162,8 +270,9 @@ namespace GolgeOyunu
             hareketler.Add(picOyuncu.Location);
 
             // Aynı anı "Son Oyunu İzle" için satır olarak da sakla
-            tekrarSatirlari.Add(picOyuncu.Left + ";" + picOyuncu.Top + ";" + seviye + ";" +
-                                picAltin.Left + ";" + picAltin.Top);
+            // (tekrar ekranı normal boyutta olduğu için konumlar orana bölünür)
+            tekrarSatirlari.Add(NormalBoyut(picOyuncu.Left) + ";" + NormalBoyut(picOyuncu.Top) + ";" + seviye + ";" +
+                                NormalBoyut(picAltin.Left) + ";" + NormalBoyut(picAltin.Top));
 
             GolgeleriGuncelle();
 
@@ -177,13 +286,19 @@ namespace GolgeOyunu
             AltinKontrol();
         }
 
+        // Büyütülmüş penceredeki bir konumu normal penceredeki karşılığına çevirir
+        private int NormalBoyut(int konum)
+        {
+            return (int)Math.Round(konum / oran);
+        }
+
         // İstenen sayıda gölge oluşturur (hepsi başta görünmez)
         private void GolgeleriOlustur(int adet)
         {
             // Önceki seviyenin gölgelerini formdan kaldır
             foreach (PictureBox eskiGolge in golgeler)
             {
-                this.Controls.Remove(eskiGolge);
+                pnlAlan.Controls.Remove(eskiGolge);
             }
             golgeler.Clear();
 
@@ -196,9 +311,10 @@ namespace GolgeOyunu
                 golge.BackColor = Color.Transparent;
                 golge.Size = picOyuncu.Size;
                 golge.Visible = false;
+                golge.Paint += Karakter_Paint;
 
                 golgeler.Add(golge);
-                this.Controls.Add(golge);
+                pnlAlan.Controls.Add(golge);
             }
         }
 
@@ -233,21 +349,13 @@ namespace GolgeOyunu
         {
             int kayitSayisi = hareketler.Count - seviyeBaslangici;
 
-            // Oyuncunun çarpışma alanını kenarlardan biraz küçült
-            Rectangle oyuncuAlani = picOyuncu.Bounds;
-            oyuncuAlani.Inflate(-kenarPayi, -kenarPayi);
-
             for (int i = 0; i < golgeler.Count; i++)
             {
-                // Gölgenin alanını da aynı şekilde küçült
-                Rectangle golgeAlani = golgeler[i].Bounds;
-                golgeAlani.Inflate(-kenarPayi, -kenarPayi);
-
                 // Soluk (yeni çıkmış) gölge henüz zararsızdır
                 int gecikme = (i + 1) * golgeGecikmesi;
                 bool tehlikeli = kayitSayisi >= gecikme + zararsizKayit;
 
-                if (tehlikeli && oyuncuAlani.IntersectsWith(golgeAlani))
+                if (tehlikeli && Carpisma.DaireDegdiMi(picOyuncu, golgeler[i], Buyut(kenarPayi)))
                 {
                     return true;
                 }
@@ -345,14 +453,17 @@ namespace GolgeOyunu
             int yeniX = picOyuncu.Left;
             int yeniY = picOyuncu.Top;
 
-            if (solBasili) yeniX -= hiz;
-            if (sagBasili) yeniX += hiz;
-            if (yukariBasili) yeniY -= hiz;
-            if (asagiBasili) yeniY += hiz;
+            // Pencere büyütüldüyse adım da aynı oranda büyür
+            int adim = Buyut(hiz);
+
+            if (solBasili) yeniX -= adim;
+            if (sagBasili) yeniX += adim;
+            if (yukariBasili) yeniY -= adim;
+            if (asagiBasili) yeniY += adim;
 
             // Oyuncunun gidebileceği en sağ ve en alt nokta
-            int enSag = this.ClientSize.Width - picOyuncu.Width;
-            int enAlt = this.ClientSize.Height - picOyuncu.Height;
+            int enSag = pnlAlan.ClientSize.Width - picOyuncu.Width;
+            int enAlt = pnlAlan.ClientSize.Height - picOyuncu.Height;
 
             // Oyun alanının dışına çıkmasını engelle
             if (yeniX < 0) yeniX = 0;
@@ -360,14 +471,43 @@ namespace GolgeOyunu
             if (yeniY < ustSinir) yeniY = ustSinir;
             if (yeniY > enAlt) yeniY = enAlt;
 
+            // Önce sadece yatay hareketi dene: duvara giriyorsa duvarın kenarında dur
+            Rectangle alan = new Rectangle(yeniX, picOyuncu.Top, picOyuncu.Width, picOyuncu.Height);
+            PictureBox duvar = Carpisma.DuvarBul(alan, duvarlar);
+            if (duvar != null)
+            {
+                if (yeniX > picOyuncu.Left) yeniX = duvar.Left - picOyuncu.Width;
+                else yeniX = duvar.Right;
+            }
             picOyuncu.Left = yeniX;
+
+            // Sonra dikey hareketi dene. Eksenler ayrı olduğu için
+            // çapraz giderken oyuncu duvara takılmaz, duvar boyunca kayar
+            alan = new Rectangle(picOyuncu.Left, yeniY, picOyuncu.Width, picOyuncu.Height);
+            duvar = Carpisma.DuvarBul(alan, duvarlar);
+            if (duvar != null)
+            {
+                if (yeniY > picOyuncu.Top) yeniY = duvar.Top - picOyuncu.Height;
+                else yeniY = duvar.Bottom;
+            }
             picOyuncu.Top = yeniY;
+        }
+
+        // Oyuncu ve gölgelerin çarpışma dairesini çizer (menüde seçildiyse)
+        private void Karakter_Paint(object sender, PaintEventArgs e)
+        {
+            if (!alanlariGoster) return;
+
+            PictureBox karakter = (PictureBox)sender;
+            int pay = Buyut(kenarPayi);
+            int cap = karakter.Width - 2 * pay;
+            e.Graphics.DrawEllipse(Pens.Red, pay, pay, cap - 1, cap - 1);
         }
 
         // Oyuncu altına değdiyse puan ver ve altını taşı
         private void AltinKontrol()
         {
-            if (picOyuncu.Bounds.IntersectsWith(picAltin.Bounds))
+            if (Carpisma.DaireDegdiMi(picOyuncu, picAltin, 0))
             {
                 puan += 10;
                 AltiniTasi();
@@ -378,21 +518,26 @@ namespace GolgeOyunu
         // Altını oyun alanında rastgele bir yere koyar
         private void AltiniTasi()
         {
-            picAltin.Left = rastgele.Next(0, this.ClientSize.Width - picAltin.Width);
-            picAltin.Top = rastgele.Next(ustSinir, this.ClientSize.Height - picAltin.Height);
+            picAltin.Left = rastgele.Next(0, pnlAlan.ClientSize.Width - picAltin.Width);
+            picAltin.Top = rastgele.Next(ustSinir, pnlAlan.ClientSize.Height - picAltin.Height);
 
-            // Altın oyuncunun veya bir gölgenin üstüne denk geldiyse yeni yer seç
+            // Altın oyuncunun, bir gölgenin veya bir duvarın üstüne denk geldiyse yeni yer seç
             while (AltinUstUsteMi())
             {
-                picAltin.Left = rastgele.Next(0, this.ClientSize.Width - picAltin.Width);
-                picAltin.Top = rastgele.Next(ustSinir, this.ClientSize.Height - picAltin.Height);
+                picAltin.Left = rastgele.Next(0, pnlAlan.ClientSize.Width - picAltin.Width);
+                picAltin.Top = rastgele.Next(ustSinir, pnlAlan.ClientSize.Height - picAltin.Height);
             }
         }
 
-        // Altın, oyuncunun veya görünen bir gölgenin üstünde mi?
+        // Altın; oyuncunun, bir duvarın veya görünen bir gölgenin üstünde mi?
         private bool AltinUstUsteMi()
         {
             if (picAltin.Bounds.IntersectsWith(picOyuncu.Bounds))
+            {
+                return true;
+            }
+
+            if (Carpisma.DuvarBul(picAltin.Bounds, duvarlar) != null)
             {
                 return true;
             }

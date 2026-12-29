@@ -35,12 +35,23 @@
             this.lblUstBar = new System.Windows.Forms.Label();
             this.picOyuncu = new System.Windows.Forms.PictureBox();
             this.picAltin = new System.Windows.Forms.PictureBox();
+            this.picDuvarSol = new System.Windows.Forms.PictureBox();
+            this.picDuvarSag = new System.Windows.Forms.PictureBox();
+            this.picDuvarUst = new System.Windows.Forms.PictureBox();
+            this.picDuvarAlt = new System.Windows.Forms.PictureBox();
             this.tmrHareket = new System.Windows.Forms.Timer(this.components);
             this.tmrSure = new System.Windows.Forms.Timer(this.components);
             this.btnDurdur = new System.Windows.Forms.Button();
             this.lblDuraklatildi = new System.Windows.Forms.Label();
+            this.pbSure = new System.Windows.Forms.ProgressBar();
+            this.pnlAlan = new System.Windows.Forms.Panel();
             ((System.ComponentModel.ISupportInitialize)(this.picOyuncu)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAltin)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarSol)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarSag)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarUst)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarAlt)).BeginInit();
+            this.pnlAlan.SuspendLayout();
             this.SuspendLayout();
             // 
             // lblPuan
@@ -96,6 +107,7 @@
             this.picOyuncu.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picOyuncu.TabIndex = 5;
             this.picOyuncu.TabStop = false;
+            this.picOyuncu.Paint += new System.Windows.Forms.PaintEventHandler(this.Karakter_Paint);
             // 
             // picAltin
             // 
@@ -106,6 +118,42 @@
             this.picAltin.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picAltin.TabIndex = 6;
             this.picAltin.TabStop = false;
+            // 
+            // picDuvarSol
+            // 
+            this.picDuvarSol.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(108)))), ((int)(((byte)(160)))));
+            this.picDuvarSol.Location = new System.Drawing.Point(130, 170);
+            this.picDuvarSol.Name = "picDuvarSol";
+            this.picDuvarSol.Size = new System.Drawing.Size(24, 180);
+            this.picDuvarSol.TabIndex = 10;
+            this.picDuvarSol.TabStop = false;
+            // 
+            // picDuvarSag
+            // 
+            this.picDuvarSag.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(108)))), ((int)(((byte)(160)))));
+            this.picDuvarSag.Location = new System.Drawing.Point(486, 170);
+            this.picDuvarSag.Name = "picDuvarSag";
+            this.picDuvarSag.Size = new System.Drawing.Size(24, 180);
+            this.picDuvarSag.TabIndex = 11;
+            this.picDuvarSag.TabStop = false;
+            // 
+            // picDuvarUst
+            // 
+            this.picDuvarUst.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(108)))), ((int)(((byte)(160)))));
+            this.picDuvarUst.Location = new System.Drawing.Point(250, 120);
+            this.picDuvarUst.Name = "picDuvarUst";
+            this.picDuvarUst.Size = new System.Drawing.Size(140, 24);
+            this.picDuvarUst.TabIndex = 12;
+            this.picDuvarUst.TabStop = false;
+            // 
+            // picDuvarAlt
+            // 
+            this.picDuvarAlt.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(108)))), ((int)(((byte)(160)))));
+            this.picDuvarAlt.Location = new System.Drawing.Point(250, 380);
+            this.picDuvarAlt.Name = "picDuvarAlt";
+            this.picDuvarAlt.Size = new System.Drawing.Size(140, 24);
+            this.picDuvarAlt.TabIndex = 13;
+            this.picDuvarAlt.TabStop = false;
             // 
             // tmrHareket
             // 
@@ -145,24 +193,44 @@
             this.lblDuraklatildi.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblDuraklatildi.Visible = false;
             // 
+            // pbSure
+            // 
+            this.pbSure.Location = new System.Drawing.Point(0, 42);
+            this.pbSure.Name = "pbSure";
+            this.pbSure.Size = new System.Drawing.Size(640, 8);
+            this.pbSure.TabIndex = 9;
+            // 
+            // pnlAlan
+            // 
+            this.pnlAlan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(238)))), ((int)(((byte)(247)))));
+            this.pnlAlan.Controls.Add(this.lblDuraklatildi);
+            this.pnlAlan.Controls.Add(this.btnDurdur);
+            this.pnlAlan.Controls.Add(this.lblPuan);
+            this.pnlAlan.Controls.Add(this.lblSeviye);
+            this.pnlAlan.Controls.Add(this.lblSure);
+            this.pnlAlan.Controls.Add(this.lblUstBar);
+            this.pnlAlan.Controls.Add(this.pbSure);
+            this.pnlAlan.Controls.Add(this.picOyuncu);
+            this.pnlAlan.Controls.Add(this.picAltin);
+            this.pnlAlan.Controls.Add(this.picDuvarSol);
+            this.pnlAlan.Controls.Add(this.picDuvarSag);
+            this.pnlAlan.Controls.Add(this.picDuvarUst);
+            this.pnlAlan.Controls.Add(this.picDuvarAlt);
+            this.pnlAlan.Location = new System.Drawing.Point(0, 0);
+            this.pnlAlan.Name = "pnlAlan";
+            this.pnlAlan.Size = new System.Drawing.Size(640, 480);
+            this.pnlAlan.TabIndex = 0;
+            // 
             // OyunForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(238)))), ((int)(((byte)(247)))));
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(26)))), ((int)(((byte)(54)))));
             this.ClientSize = new System.Drawing.Size(640, 480);
-            this.Controls.Add(this.lblDuraklatildi);
-            this.Controls.Add(this.btnDurdur);
-            this.Controls.Add(this.lblPuan);
-            this.Controls.Add(this.lblSeviye);
-            this.Controls.Add(this.lblSure);
-            this.Controls.Add(this.lblUstBar);
-            this.Controls.Add(this.picOyuncu);
-            this.Controls.Add(this.picAltin);
+            this.Controls.Add(this.pnlAlan);
             this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.KeyPreview = true;
-            this.MaximizeBox = false;
             this.Name = "OyunForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Gölge - Oyun";
@@ -171,8 +239,14 @@
             this.Load += new System.EventHandler(this.OyunForm_Load);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.OyunForm_KeyDown);
             this.KeyUp += new System.Windows.Forms.KeyEventHandler(this.OyunForm_KeyUp);
+            this.Resize += new System.EventHandler(this.OyunForm_Resize);
             ((System.ComponentModel.ISupportInitialize)(this.picOyuncu)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAltin)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarSol)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarSag)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarUst)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarAlt)).EndInit();
+            this.pnlAlan.ResumeLayout(false);
             this.ResumeLayout(false);
 
         }
@@ -185,9 +259,15 @@
         private System.Windows.Forms.Label lblUstBar;
         private System.Windows.Forms.PictureBox picOyuncu;
         private System.Windows.Forms.PictureBox picAltin;
+        private System.Windows.Forms.PictureBox picDuvarSol;
+        private System.Windows.Forms.PictureBox picDuvarSag;
+        private System.Windows.Forms.PictureBox picDuvarUst;
+        private System.Windows.Forms.PictureBox picDuvarAlt;
         private System.Windows.Forms.Timer tmrHareket;
         private System.Windows.Forms.Timer tmrSure;
         private System.Windows.Forms.Button btnDurdur;
         private System.Windows.Forms.Label lblDuraklatildi;
+        private System.Windows.Forms.ProgressBar pbSure;
+        private System.Windows.Forms.Panel pnlAlan;
     }
 }

@@ -42,10 +42,15 @@
             this.picAltin = new System.Windows.Forms.PictureBox();
             this.lblAltinKural = new System.Windows.Forms.Label();
             this.lblIpucu = new System.Windows.Forms.Label();
+            this.grpAyarlar = new System.Windows.Forms.GroupBox();
+            this.lblHiz = new System.Windows.Forms.Label();
+            this.cmbHiz = new System.Windows.Forms.ComboBox();
+            this.chkAlanlar = new System.Windows.Forms.CheckBox();
             this.menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picOyuncu)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picGolge)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAltin)).BeginInit();
+            this.grpAyarlar.SuspendLayout();
             this.SuspendLayout();
             // 
             // menuStrip1
@@ -126,7 +131,7 @@
             this.lblOyuncuKural.Name = "lblOyuncuKural";
             this.lblOyuncuKural.Size = new System.Drawing.Size(370, 48);
             this.lblOyuncuKural.TabIndex = 3;
-            this.lblOyuncuKural.Text = "Bu sensin. Ok tuşlarıyla kaç ve altınları topla.";
+            this.lblOyuncuKural.Text = "Bu sensin. Ok tuşlarıyla kaç ve altınları topla.\nDuvarların içinden geçemezsin.";
             this.lblOyuncuKural.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // picGolge
@@ -176,19 +181,65 @@
             // 
             this.lblIpucu.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.lblIpucu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(84)))), ((int)(((byte)(204)))));
-            this.lblIpucu.Location = new System.Drawing.Point(0, 292);
+            this.lblIpucu.Location = new System.Drawing.Point(0, 372);
             this.lblIpucu.Name = "lblIpucu";
             this.lblIpucu.Size = new System.Drawing.Size(520, 28);
             this.lblIpucu.TabIndex = 8;
             this.lblIpucu.Text = "Başlamak için Oyun > Yeni Oyun   (Boşluk: durdur / devam)";
             this.lblIpucu.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // grpAyarlar
+            // 
+            this.grpAyarlar.Controls.Add(this.lblHiz);
+            this.grpAyarlar.Controls.Add(this.cmbHiz);
+            this.grpAyarlar.Controls.Add(this.chkAlanlar);
+            this.grpAyarlar.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.grpAyarlar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(38)))), ((int)(((byte)(48)))), ((int)(((byte)(94)))));
+            this.grpAyarlar.Location = new System.Drawing.Point(40, 290);
+            this.grpAyarlar.Name = "grpAyarlar";
+            this.grpAyarlar.Size = new System.Drawing.Size(440, 70);
+            this.grpAyarlar.TabIndex = 9;
+            this.grpAyarlar.TabStop = false;
+            this.grpAyarlar.Text = "Oyun ayarları";
+            // 
+            // lblHiz
+            // 
+            this.lblHiz.AutoSize = true;
+            this.lblHiz.Location = new System.Drawing.Point(14, 32);
+            this.lblHiz.Name = "lblHiz";
+            this.lblHiz.Size = new System.Drawing.Size(30, 19);
+            this.lblHiz.TabIndex = 0;
+            this.lblHiz.Text = "Hız:";
+            // 
+            // cmbHiz
+            // 
+            this.cmbHiz.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbHiz.FormattingEnabled = true;
+            this.cmbHiz.Items.AddRange(new object[] {
+            "Yavaş",
+            "Normal",
+            "Hızlı"});
+            this.cmbHiz.Location = new System.Drawing.Point(54, 28);
+            this.cmbHiz.Name = "cmbHiz";
+            this.cmbHiz.Size = new System.Drawing.Size(110, 25);
+            this.cmbHiz.TabIndex = 1;
+            // 
+            // chkAlanlar
+            // 
+            this.chkAlanlar.AutoSize = true;
+            this.chkAlanlar.Location = new System.Drawing.Point(190, 30);
+            this.chkAlanlar.Name = "chkAlanlar";
+            this.chkAlanlar.Size = new System.Drawing.Size(205, 23);
+            this.chkAlanlar.TabIndex = 2;
+            this.chkAlanlar.Text = "Çarpışma alanlarını göster";
+            this.chkAlanlar.UseVisualStyleBackColor = true;
+            // 
             // MenuForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(238)))), ((int)(((byte)(247)))));
-            this.ClientSize = new System.Drawing.Size(520, 340);
+            this.ClientSize = new System.Drawing.Size(520, 414);
             this.Controls.Add(this.lblHosgeldin);
             this.Controls.Add(this.picOyuncu);
             this.Controls.Add(this.lblOyuncuKural);
@@ -197,6 +248,7 @@
             this.Controls.Add(this.picAltin);
             this.Controls.Add(this.lblAltinKural);
             this.Controls.Add(this.lblIpucu);
+            this.Controls.Add(this.grpAyarlar);
             this.Controls.Add(this.menuStrip1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MainMenuStrip = this.menuStrip1;
@@ -210,6 +262,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.picOyuncu)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picGolge)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAltin)).EndInit();
+            this.grpAyarlar.ResumeLayout(false);
+            this.grpAyarlar.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -231,5 +285,9 @@
         private System.Windows.Forms.PictureBox picAltin;
         private System.Windows.Forms.Label lblAltinKural;
         private System.Windows.Forms.Label lblIpucu;
+        private System.Windows.Forms.GroupBox grpAyarlar;
+        private System.Windows.Forms.Label lblHiz;
+        private System.Windows.Forms.ComboBox cmbHiz;
+        private System.Windows.Forms.CheckBox chkAlanlar;
     }
 }

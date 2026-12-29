@@ -35,9 +35,17 @@
             this.lblUstBar = new System.Windows.Forms.Label();
             this.picOyuncu = new System.Windows.Forms.PictureBox();
             this.picAltin = new System.Windows.Forms.PictureBox();
+            this.picDuvarSol = new System.Windows.Forms.PictureBox();
+            this.picDuvarSag = new System.Windows.Forms.PictureBox();
+            this.picDuvarUst = new System.Windows.Forms.PictureBox();
+            this.picDuvarAlt = new System.Windows.Forms.PictureBox();
             this.tmrTekrar = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.picOyuncu)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAltin)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarSol)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarSag)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarUst)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarAlt)).BeginInit();
             this.SuspendLayout();
             // 
             // lblDurum
@@ -108,6 +116,42 @@
             this.picAltin.TabIndex = 5;
             this.picAltin.TabStop = false;
             // 
+            // picDuvarSol
+            // 
+            this.picDuvarSol.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(108)))), ((int)(((byte)(160)))));
+            this.picDuvarSol.Location = new System.Drawing.Point(130, 170);
+            this.picDuvarSol.Name = "picDuvarSol";
+            this.picDuvarSol.Size = new System.Drawing.Size(24, 180);
+            this.picDuvarSol.TabIndex = 6;
+            this.picDuvarSol.TabStop = false;
+            // 
+            // picDuvarSag
+            // 
+            this.picDuvarSag.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(108)))), ((int)(((byte)(160)))));
+            this.picDuvarSag.Location = new System.Drawing.Point(486, 170);
+            this.picDuvarSag.Name = "picDuvarSag";
+            this.picDuvarSag.Size = new System.Drawing.Size(24, 180);
+            this.picDuvarSag.TabIndex = 7;
+            this.picDuvarSag.TabStop = false;
+            // 
+            // picDuvarUst
+            // 
+            this.picDuvarUst.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(108)))), ((int)(((byte)(160)))));
+            this.picDuvarUst.Location = new System.Drawing.Point(250, 120);
+            this.picDuvarUst.Name = "picDuvarUst";
+            this.picDuvarUst.Size = new System.Drawing.Size(140, 24);
+            this.picDuvarUst.TabIndex = 8;
+            this.picDuvarUst.TabStop = false;
+            // 
+            // picDuvarAlt
+            // 
+            this.picDuvarAlt.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(94)))), ((int)(((byte)(108)))), ((int)(((byte)(160)))));
+            this.picDuvarAlt.Location = new System.Drawing.Point(250, 380);
+            this.picDuvarAlt.Name = "picDuvarAlt";
+            this.picDuvarAlt.Size = new System.Drawing.Size(140, 24);
+            this.picDuvarAlt.TabIndex = 9;
+            this.picDuvarAlt.TabStop = false;
+            // 
             // tmrTekrar
             // 
             this.tmrTekrar.Interval = 50;
@@ -125,6 +169,10 @@
             this.Controls.Add(this.lblUstBar);
             this.Controls.Add(this.picOyuncu);
             this.Controls.Add(this.picAltin);
+            this.Controls.Add(this.picDuvarSol);
+            this.Controls.Add(this.picDuvarSag);
+            this.Controls.Add(this.picDuvarUst);
+            this.Controls.Add(this.picDuvarAlt);
             this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
@@ -135,6 +183,10 @@
             this.Load += new System.EventHandler(this.TekrarForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.picOyuncu)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.picAltin)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarSol)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarSag)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarUst)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.picDuvarAlt)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -147,6 +199,10 @@
         private System.Windows.Forms.Label lblUstBar;
         private System.Windows.Forms.PictureBox picOyuncu;
         private System.Windows.Forms.PictureBox picAltin;
+        private System.Windows.Forms.PictureBox picDuvarSol;
+        private System.Windows.Forms.PictureBox picDuvarSag;
+        private System.Windows.Forms.PictureBox picDuvarUst;
+        private System.Windows.Forms.PictureBox picDuvarAlt;
         private System.Windows.Forms.Timer tmrTekrar;
     }
 }

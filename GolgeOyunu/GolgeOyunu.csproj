@@ -43,6 +43,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Carpisma.cs" />
     <Compile Include="GirisForm.cs">
       <SubType>Form</SubType>
     </Compile>
